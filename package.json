@@ -1,0 +1,46 @@
+{
+  "name": "@swarmclawai/skillbench",
+  "version": "0.1.0",
+  "description": "Standalone skill test runner for AI agent skills with deterministic fixtures, assertions, and reports.",
+  "license": "MIT",
+  "author": "SwarmClaw AI",
+  "homepage": "https://github.com/swarmclawai/skillbench",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/swarmclawai/skillbench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/swarmclawai/skillbench/issues"
+  },
+  "keywords": ["ai-agents", "skills", "testing", "evals", "cli", "agent-cli"],
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "skillbench": "dist/cli.js" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "examples", "README.md", "CONTRIBUTING.md", "AGENTS.md", "LICENSE"],
+  "exports": {
+    ".": { "import": "./dist/index.js", "types": "./dist/index.d.ts" }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm run build && pnpm run test && pnpm run typecheck"
+  },
+  "dependencies": {
+    "commander": "^14.0.3",
+    "jiti": "^2.4.2",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  },
+  "publishConfig": { "access": "public" },
+  "pnpm": { "onlyBuiltDependencies": ["esbuild"] }
+}

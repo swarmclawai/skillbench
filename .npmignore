@@ -1,0 +1,11 @@
+src/
+tests/
+fixtures/
+tsup.config.ts
+tsconfig.json
+vitest.config.ts
+.github/
+.gitignore
+.skillbench/
+coverage/
+*.tsbuildinfo
